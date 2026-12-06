@@ -272,6 +272,25 @@ docker run -d --name proxmox-ui \
   proxmox-ui
 ```
 
+### Published Docker Hub image
+
+The [GitHub Actions workflow](README.md#publish-a-docker-hub-image) publishes a multi-platform
+image when changes reach the default branch or a `v*` tag is pushed. To run it instead of building
+locally, create `data/` and use the same environment file and persistent volume:
+
+```bash
+mkdir -p data
+docker run -d --name proxmox-ui \
+  -p 8443:8080 \
+  --env-file .env \
+  -v "$PWD/data:/data" \
+  --restart unless-stopped \
+  <dockerhub-username>/proxmox-ui:latest
+```
+
+Replace `<dockerhub-username>` with the Docker Hub account or organization that owns the image.
+Use a version tag such as `v1.2.0` instead of `latest` to pin a release.
+
 ### Behind a reverse proxy
 
 The console uses a **WebSocket**. The proxy has to forward the upgrade.

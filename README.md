@@ -50,6 +50,27 @@ docker compose up -d --build
 
 Open **http://localhost:8443**. The full walkthrough is in [INSTALLATION.md](INSTALLATION.md).
 
+## Publish a Docker Hub image
+
+The GitHub Actions workflow builds the production image for pull requests without publishing it.
+It publishes `latest` from the default branch and a version tag for each pushed `v*` Git tag. Each
+published build also gets a `sha-<commit>` tag. Images target `linux/amd64` and `linux/arm64`.
+
+To enable publishing:
+
+1. Create a Docker Hub repository named `proxmox-ui`.
+2. In the GitHub repository, add Actions secrets `DOCKERHUB_USERNAME` (your Docker Hub username
+   or organization) and `DOCKERHUB_TOKEN` (a Docker Hub access token with write permission).
+
+Pull the latest image with:
+
+```bash
+docker pull <dockerhub-username>/proxmox-ui:latest
+```
+
+Push a Git tag such as `v1.2.0` to publish a matching Docker image tag. See
+[INSTALLATION.md](INSTALLATION.md#published-docker-hub-image) to run the published image.
+
 ---
 
 ## What you get
@@ -182,6 +203,7 @@ proxmox-ui/
 ├── AGENTS.md                 rules for people and AI agents
 ├── Dockerfile                multi-stage image (deps / build / dev / prod)
 ├── docker-compose.yml        production service + optional dev profile
+├── .github/workflows/        Docker Hub image build and publish
 ├── .env.example              configuration template (safe to commit)
 │
 ├── server/src/
