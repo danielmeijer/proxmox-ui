@@ -1,0 +1,30 @@
+{
+  "name": "Proxmox UI",
+  "short_name": "Proxmox",
+  "description": "Panel de control para Proxmox VE con alertas, graficas, consola y scripts.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111318",
+  "theme_color": "#4f7cff",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icon-512.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Cluster", "url": "/cluster" },
+    { "name": "Scripts", "url": "/scripts" }
+  ]
+}

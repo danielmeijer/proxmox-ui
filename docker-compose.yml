@@ -1,0 +1,63 @@
+name: proxmox-ui
+
+services:
+  proxmox-ui:
+    build:
+      context: .
+      target: prod
+    image: proxmox-ui:latest
+    container_name: proxmox-ui
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PORT: 8080
+      HOST: 0.0.0.0
+      DATA_DIR: /data
+      # Use HTTPS for the healthcheck when TLS is enabled.
+      HEALTHCHECK_URL: ${HEALTHCHECK_URL:-http://127.0.0.1:8080/api/health}
+    ports:
+      - "${PUBLISH_PORT:-8443}:8080"
+    volumes:
+      # Saved scripts, execution history, and SSH hosts.
+      - ./data:/data
+      # Optional certificates and SSH keys; mounted read-only in the container.
+      - ./certs:/certs:ro
+    healthcheck:
+      test:
+        ["CMD-SHELL", "wget --no-check-certificate --spider -q \"$$HEALTHCHECK_URL\" || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Hot-reload development: docker compose --profile dev up
+  proxmox-ui-dev:
+    profiles: ["dev"]
+    build:
+      context: .
+      target: dev
+    container_name: proxmox-ui-dev
+    env_file:
+      - .env
+    environment:
+      PORT: 8080
+      HOST: 0.0.0.0
+      DATA_DIR: /data
+      LOG_LEVEL: debug
+    ports:
+      - "${DEV_PORT:-5173}:5173"
+      - "${DEV_API_PORT:-8080}:8080"
+    volumes:
+      - ./src:/app/src
+      - ./server:/app/server
+      - ./public:/app/public
+      - ./scripts:/app/scripts
+      - ./index.html:/app/index.html
+      - ./vite.config.js:/app/vite.config.js
+      - ./data:/data

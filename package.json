@@ -1,0 +1,35 @@
+{
+  "name": "proxmox-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A Proxmox VE control panel with alerts, VM management, charts, scripts, and a Prometheus exporter",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "dev:web": "vite",
+    "dev:api": "node --watch server/src/index.js",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "start": "node server/src/index.js",
+    "clean": "rm -rf dist node_modules/.vite"
+  },
+  "dependencies": {
+    "@mdi/font": "^7.4.47",
+    "@novnc/novnc": "^1.6.0",
+    "chart.js": "^4.4.7",
+    "express": "^4.21.2",
+    "pinia": "^3.0.3",
+    "ssh2": "^1.16.0",
+    "vue": "^3.5.18",
+    "vue-router": "^4.5.1",
+    "vuetify": "^3.9.4",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.1",
+    "vite": "^7.1.5"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

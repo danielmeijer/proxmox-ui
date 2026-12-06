@@ -1,0 +1,2 @@
+# This directory holds runtime state (scripts, run history, SSH hosts).
+# Its contents are gitignored. Only this file is tracked.

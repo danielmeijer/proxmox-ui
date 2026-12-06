@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Proxmox UI">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f7cff" />
+      <stop offset="1" stop-color="#8a5cf6" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#g)" />
+  <g fill="#fff" transform="translate(96 96) scale(2.5)">
+    <rect x="4" y="6" width="120" height="30" rx="9" opacity="0.95" />
+    <rect x="4" y="46" width="120" height="30" rx="9" opacity="0.75" />
+    <rect x="4" y="86" width="74" height="24" rx="9" opacity="0.55" />
+    <circle cx="104" cy="21" r="7" fill="#9cffb0" />
+    <circle cx="104" cy="61" r="7" fill="#ffd166" />
+  </g>
+</svg>

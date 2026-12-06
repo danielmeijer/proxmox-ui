@@ -1,0 +1,2 @@
+# Drop TLS certificates and keys here. Nothing in this directory is tracked
+# except this file. See INSTALLATION.md for TLS_CERT_FILE / TLS_KEY_FILE.
